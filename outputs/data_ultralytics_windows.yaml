@@ -1,0 +1,13 @@
+path: C:/Users/admin/Desktop/Hoc AI/Ky 3/Project ky 3/WiringHarness_Project/wiring-harness-connectors-detection.v7i.yolov8
+train: C:/Users/admin/Desktop/Hoc AI/Ky 3/Project ky 3/WiringHarness_Project/wiring-harness-connectors-detection.v7i.yolov8/train/images
+val: C:/Users/admin/Desktop/Hoc AI/Ky 3/Project ky 3/WiringHarness_Project/wiring-harness-connectors-detection.v7i.yolov8/valid/images
+nc: 7
+names:
+- cable tie
+- clip
+- connector
+- fusible
+- label
+- relay
+- terminal
+test: C:/Users/admin/Desktop/Hoc AI/Ky 3/Project ky 3/WiringHarness_Project/wiring-harness-connectors-detection.v7i.yolov8/test/images

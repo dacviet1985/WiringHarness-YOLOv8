@@ -1,0 +1,14 @@
+path: .
+train: train/images
+val: valid/images
+test: test/images
+
+nc: 7
+names: ['cable tie', 'clip', 'connector', 'fusible', 'label', 'relay', 'terminal']
+
+roboflow:
+  workspace: rafael-freitas
+  project: wiring-harness-connectors-detection
+  version: 7
+  license: CC BY 4.0
+  url: https://universe.roboflow.com/rafael-freitas/wiring-harness-connectors-detection/dataset/7
