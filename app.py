@@ -375,7 +375,14 @@ def render_decision_badge(decision: str):
         st.error("Kết luận: NG")
 
 
-def render_inspection_result(title: str, original_rgb: np.ndarray, rendered_rgb: np.ndarray, detections_df: pd.DataFrame, evaluation: dict):
+def render_inspection_result(
+    title: str,
+    original_rgb: np.ndarray,
+    rendered_rgb: np.ndarray,
+    detections_df: pd.DataFrame,
+    evaluation: dict,
+    key_prefix: str,
+):
     st.subheader(title)
 
     left_col, right_col = st.columns(2)
@@ -418,6 +425,7 @@ def render_inspection_result(title: str, original_rgb: np.ndarray, rendered_rgb:
             file_name="inspection_result.png",
             mime="image/png",
             use_container_width=True,
+            key=f"{key_prefix}_download_image",
         )
     with dl2:
         st.download_button(
@@ -426,11 +434,11 @@ def render_inspection_result(title: str, original_rgb: np.ndarray, rendered_rgb:
             file_name="inspection_detections.csv",
             mime="text/csv",
             use_container_width=True,
+            key=f"{key_prefix}_download_csv",
         )
 
 
 project_info = load_project_info()
-model = load_model(str(project_info["best_model_path"]))
 class_names = project_info["class_names"]
 test_images = project_info["test_images"]
 training_runs_df = load_training_runs(RUNS_DIR)
@@ -494,6 +502,11 @@ with st.expander("BOM / Expected Components Setup", expanded=True):
 
 expected_components, mandatory_classes = parse_expected_table(st.session_state["expected_table"])
 
+
+@st.cache_resource(show_spinner=False)
+def get_cached_model(weights_path: str):
+    return load_model(weights_path)
+
 tab_inspect, tab_batch, tab_training, tab_overview = st.tabs(
     [
         "🔍 Inspection Studio",
@@ -510,6 +523,9 @@ with tab_inspect:
         uploaded_file = st.file_uploader("Chọn ảnh để inspect", type=["jpg", "jpeg", "png", "bmp", "webp"])
 
         if uploaded_file is not None:
+            with st.spinner("Đang nạp model YOLOv8..."):
+                model = get_cached_model(str(project_info["best_model_path"]))
+
             uploaded_image = Image.open(uploaded_file).convert("RGB")
             original_rgb = np.array(uploaded_image)
             original_bgr = cv2.cvtColor(original_rgb, cv2.COLOR_RGB2BGR)
@@ -529,7 +545,14 @@ with tab_inspect:
                 min_box_confidence,
                 max_missing_ratio,
             )
-            render_inspection_result("Kết quả inspection (Upload)", original_rgb, rendered_rgb, detections_df, evaluation)
+            render_inspection_result(
+                "Kết quả inspection (Upload)",
+                original_rgb,
+                rendered_rgb,
+                detections_df,
+                evaluation,
+                key_prefix="upload",
+            )
         else:
             st.info("Hãy upload ảnh để chạy inspection.")
 
@@ -548,6 +571,9 @@ with tab_inspect:
                 if sample_bgr is None:
                     st.error("Không thể đọc ảnh test đã chọn.")
                 else:
+                    with st.spinner("Đang nạp model YOLOv8..."):
+                        model = get_cached_model(str(project_info["best_model_path"]))
+
                     sample_rgb = cv2.cvtColor(sample_bgr, cv2.COLOR_BGR2RGB)
                     rendered_rgb, detections_df, _ = run_prediction(
                         model,
@@ -565,7 +591,14 @@ with tab_inspect:
                         max_missing_ratio,
                     )
                     st.caption(f"Nguồn ảnh: {to_relative(sample_path)}")
-                    render_inspection_result("Kết quả inspection (Sample)", sample_rgb, rendered_rgb, detections_df, evaluation)
+                    render_inspection_result(
+                        "Kết quả inspection (Sample)",
+                        sample_rgb,
+                        rendered_rgb,
+                        detections_df,
+                        evaluation,
+                        key_prefix="sample",
+                    )
 
 with tab_batch:
     st.subheader("Batch Evaluation trên tập test")
@@ -583,6 +616,9 @@ with tab_batch:
         batch_list = selected_batch if selected_batch else test_images[:num_eval]
 
         if st.button("Run Batch Inspection", use_container_width=True):
+            with st.spinner("Đang nạp model YOLOv8..."):
+                model = get_cached_model(str(project_info["best_model_path"]))
+
             progress = st.progress(0.0)
             batch_rows = []
 

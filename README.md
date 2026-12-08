@@ -159,3 +159,21 @@ Notebook sẽ lưu/copy các hình quan trọng vào:
 - `requirements.txt`: Danh sách thư viện cần cài
 - `README.md`: Hướng dẫn chạy project
 - `outputs/presentation/`: Nơi gom ảnh phục vụ làm slide
+
+## 14. Bộ đánh giá trước khi nộp (Golden Set)
+Project đã có sẵn bộ file đánh giá:
+- `eval/golden_set.csv` (12 ca)
+- `eval/eval_results.csv`
+- `eval/evaluation_summary.md` (phân tích 3 ca lỗi)
+- `scripts/run_golden_eval.py`
+
+### Chạy lại đánh giá
+```powershell
+python scripts/run_golden_eval.py
+```
+
+## 15. Checklist tự kiểm tra trước khi nộp
+- `CHECKLIST_TU_KIEM_TRA_TRUOC_NOP.md`
+- `docs/BAN_KHAI_SU_DUNG_AI.md`
+- `docs/MAU_BAO_CAO_CAPSTONE.md`
+- `docs/MAU_SLIDE_10_15.md`
