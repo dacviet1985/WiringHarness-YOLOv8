@@ -1,5 +1,16 @@
 # AI-based Wiring Harness Component Detection using YOLOv8
 
+## 🚀 Phiên bản nâng cấp cho luận án cuối khóa
+Project đã được nâng cấp từ demo detect cơ bản thành **AI Vision Inspection System** với các điểm mới:
+
+- **Inspection Studio**: detect + kiểm định chất lượng theo BOM kỳ vọng.
+- **Rule-based Decision Engine**: tự động kết luận `OK / RECHECK / NG`.
+- **Quality Score (0-100)**: lượng hóa chất lượng kết quả phát hiện.
+- **Batch Analytics**: chạy hàng loạt ảnh test và xuất báo cáo CSV.
+- **Training Analytics**: đọc `runs/**/results.csv` để xem xu hướng train/val và mAP theo epoch.
+
+> Luồng demo mới phù hợp báo cáo học thuật và ứng dụng công nghiệp: **Detection → Quality Rules → Decision → Analytics → Export Report**.
+
 ## 1. Giới thiệu
 Project này phục vụ mục đích học tập cho bài toán Object Detection trong sản xuất, cụ thể là nhận diện các linh kiện/thành phần trên bộ dây điện ô tô (wiring harness) để hỗ trợ kiểm tra chất lượng.
 
@@ -118,7 +129,10 @@ Project hiện có sẵn web demo tại file [app.py](app.py). Web này sẽ:
 - tự đọc class names từ dataset `data.yaml`,
 - cho phép upload ảnh để detect,
 - cho phép chọn ảnh có sẵn từ tập `test/images`,
-- hiển thị bảng detection và demo kiểm tra chất lượng `OK/NG`.
+- hiển thị bảng detection + bảng kiểm định BOM,
+- đưa ra quyết định `OK / RECHECK / NG` kèm **Quality Score**,
+- có tab **Batch Analytics** để đánh giá hàng loạt và xuất CSV,
+- có tab **Training Analytics** để theo dõi các run huấn luyện.
 
 ### Chạy web demo
 Sau khi cài thư viện, mở terminal tại thư mục project và chạy:
